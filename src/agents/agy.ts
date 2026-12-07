@@ -38,7 +38,9 @@ import { agySkillsState, ensureAgySkillsInstalled, setupAgyHooks, removeAgySkill
  *  equivalent for, in which case agy's own `--model` validation is the right
  *  place to reject it, not a guess made here. */
 const MODEL_ID_TO_AGY_DISPLAY: Record<string, string> = {
-  'gemini-3.5-flash': 'Gemini 3.5 Flash (Medium)',
+  // agy's fast Gemini tier. Its label was last verified as "Gemini 3.5 Flash (Medium)";
+  // Google serves 3.5 Flash calls with 3.6 Flash, which is the catalog id now.
+  'gemini-3.6-flash': 'Gemini 3.5 Flash (Medium)',
   'gemini-3.1-pro-preview': 'Gemini 3.1 Pro (High)',
 };
 

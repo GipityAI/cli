@@ -446,7 +446,7 @@ async function generateQueued(projectGuid: string, prompt: string, opts: any): P
 const videoCommand = new Command('video')
   .description('Generate a short video (3-10 seconds) from a text prompt')
   .addHelpText('after', `
-Models (default: gemini-omni-1.1-flash):
+Models (default: gemini-omni-1.2-flash):
 ${VIDEO_MODELS_TABLE}
 
 Aspect ratios: ${VIDEO_ASPECT_RATIOS}

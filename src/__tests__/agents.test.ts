@@ -157,7 +157,7 @@ describe('agy argv', () => {
     assert.deepEqual(agy.buildInteractiveArgs({}), ['--new-project']);
     assert.deepEqual(agy.buildInteractiveArgs({ resume: 'conv-2' }), ['--conversation', 'conv-2']);
     assert.deepEqual(
-      agy.buildInteractiveArgs({ model: 'gemini-3.5-flash' }),
+      agy.buildInteractiveArgs({ model: 'gemini-3.6-flash' }),
       ['--new-project', '--model', 'Gemini 3.5 Flash (Medium)'],
     );
   });

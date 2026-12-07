@@ -1,11 +1,31 @@
 import { spawnSync, spawn, SpawnSyncOptionsWithStringEncoding } from 'child_process';
+import { chmodSync, writeFileSync } from 'fs';
 import { fileURLToPath } from 'url';
-import { dirname, resolve } from 'path';
+import { delimiter, dirname, join, resolve } from 'path';
 import { tempDir } from './test-home.js';
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 // __dirname is dist/__tests__/helpers - CLI entry is dist/index.js
 export const CLI_ENTRY = resolve(__dirname, '..', '..', 'index.js');
+
+/**
+ * PATH with a stub `claude` in front: it answers `claude auth status` as signed
+ * out and everything else with a version. Commands that probe Claude Code
+ * (doctor) then never run the host's real binary, whose answer depends on the
+ * machine and can take longer than the spawn timeout under a throwaway HOME.
+ */
+export function stubClaudePath(): string {
+  const bin = tempDir('gipity-stub-claude-');
+  const script = join(bin, 'claude');
+  writeFileSync(script, [
+    '#!/bin/sh',
+    'if [ "$1" = auth ]; then echo \'{"loggedIn":false}\'; exit 1; fi',
+    'echo "0.0.0 (stub)"',
+    '',
+  ].join('\n'));
+  chmodSync(script, 0o755);
+  return `${bin}${delimiter}${process.env['PATH'] ?? ''}`;
+}
 
 export interface SpawnResult {
   stdout: string;

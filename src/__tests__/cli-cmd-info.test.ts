@@ -4,7 +4,7 @@
  */
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { runCliAsync } from './helpers/spawn-cli.js';
+import { runCliAsync, stubClaudePath } from './helpers/spawn-cli.js';
 import { startMockServer } from './helpers/mock-server.js';
 import { makeAuthedHome, makeProjectDir } from './helpers/test-home.js';
 import { mkdtempSync, mkdirSync, writeFileSync } from 'fs';
@@ -13,7 +13,7 @@ import { join } from 'path';
 
 test('gipity doctor prints the environment block + shim version + auto-update state', async () => {
   const home = mkdtempSync(join(tmpdir(), 'gipity-doctor-'));
-  const r = await runCliAsync(['doctor'], { env: { HOME: home } });
+  const r = await runCliAsync(['doctor'], { env: { HOME: home, PATH: stubClaudePath() } });
   assert.equal(r.status, 0, r.stderr);
   assert.match(r.stdout, /Gipity - doctor/);
   assert.match(r.stdout, /Environment/);   // env probe (node / login / claude)

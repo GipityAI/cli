@@ -6,7 +6,7 @@
  * Run `just sync-docs` to refresh from platform.
  */
 
-export const GEMINI_LLM_MODELS_DOC = `gemini-3.8-flash (Gemini 3.8 Flash, $0.75/$3.75 per 1M tok, 1049K ctx), gemini-3.6-flash (Gemini 3.6 Flash, $0.75/$3.75 per 1M tok, 1049K ctx), gemini-3.5-flash (Gemini 3.5 Flash, $0.75/$3.75 per 1M tok, 1049K ctx), gemini-3.1-pro-preview (Gemini 3.1 Pro, $2/$12 per 1M tok, 1049K ctx), gemini-3.5-flash-lite (Gemini 3.5 Flash-Lite, $0.3/$2.5 per 1M tok, 1049K ctx), gemini-3.1-flash-lite (Gemini 3.1 Flash-Lite, $0.25/$1.5 per 1M tok, 1049K ctx), gemini-3-flash-preview (Gemini 3 Flash, $0.5/$3 per 1M tok, 1049K ctx), gemini-2.5-flash (Gemini 2.5 Flash, $0.3/$2.5 per 1M tok, 1049K ctx)`;
+export const GEMINI_LLM_MODELS_DOC = `gemini-3.8-flash (Gemini 3.8 Flash, $0.75/$3.75 per 1M tok, 1049K ctx), gemini-3.6-flash (Gemini 3.6 Flash, $0.75/$3.75 per 1M tok, 1049K ctx), gemini-3.1-pro-preview (Gemini 3.1 Pro, $2/$12 per 1M tok, 1049K ctx), gemini-3.5-flash-lite (Gemini 3.5 Flash-Lite, $0.3/$2.5 per 1M tok, 1049K ctx), gemini-3-flash-preview (Gemini 3 Flash, $0.5/$3 per 1M tok, 1049K ctx)`;
 
 export const GEMINI_TTS_VOICES = [
   'Zephyr',
@@ -62,7 +62,7 @@ export const IMAGE_GEMINI_ASPECT_RATIO_IDS = [
 
 export const IMAGE_GEMINI_SIZES = `512, 1K, 2K, 4K`;
 
-export const IMAGE_GEMINI_SIZES_BY_MODEL = `gemini-nano-banana-2.1 (1K, 2K, 4K); gemini-3.1-flash-lite-image (1K); gemini-2.5-flash-image (1K); gemini-3.1-flash-image (512, 1K, 2K, 4K); gemini-3-pro-image (1K, 2K, 4K)`;
+export const IMAGE_GEMINI_SIZES_BY_MODEL = `gemini-nano-banana-2.1 (1K, 2K, 4K); gemini-3.1-flash-lite-image (1K); gemini-3.1-flash-image (512, 1K, 2K, 4K); gemini-3-pro-image (1K, 2K, 4K)`;
 
 export const IMAGE_GEMINI_SIZE_IDS = [
   '512',
@@ -71,22 +71,22 @@ export const IMAGE_GEMINI_SIZE_IDS = [
   '4K',
 ] as const;
 
-export const IMAGE_MODELS_DOC = `openai: gpt-image-2.6-flare, gpt-image-2.6-sunburst, gpt-image-2.5-flare, gpt-image-2.5-sunburst, gpt-image-2. bfl: flux-2-pro, flux-2-flex, flux-2-max, flux-2-klein-9b, flux-2-klein-4b, flux-3-image, flux-3-image-klein. gemini: gemini-nano-banana-2.1, gemini-3.1-flash-lite-image, gemini-2.5-flash-image, gemini-3.1-flash-image, gemini-3-pro-image`;
+export const IMAGE_MODELS_DOC = `openai: gpt-image-2.6-flare, gpt-image-2.6-sunburst, gpt-image-2.5-flare, gpt-image-2.5-sunburst. bfl: flux-2-pro, flux-2-flex, flux-2-max, flux-2-klein-9b, flux-2-klein-4b, flux-3-image, flux-3-image-klein. gemini: gemini-nano-banana-2.1, gemini-3.1-flash-lite-image, gemini-3.1-flash-image, gemini-3-pro-image`;
 
-export const IMAGE_MODELS_TABLE = `  openai  gpt-image-2.6-flare, gpt-image-2.6-sunburst, gpt-image-2.5-flare, gpt-image-2.5-sunburst, gpt-image-2
+export const IMAGE_MODELS_TABLE = `  openai  gpt-image-2.6-flare, gpt-image-2.6-sunburst, gpt-image-2.5-flare, gpt-image-2.5-sunburst
   bfl     flux-2-pro, flux-2-flex, flux-2-max, flux-2-klein-9b, flux-2-klein-4b, flux-3-image, flux-3-image-klein
-  gemini  gemini-nano-banana-2.1, gemini-3.1-flash-lite-image, gemini-2.5-flash-image, gemini-3.1-flash-image, gemini-3-pro-image`;
+  gemini  gemini-nano-banana-2.1, gemini-3.1-flash-lite-image, gemini-3.1-flash-image, gemini-3-pro-image`;
 
-export const IMAGE_PROVIDERS_BULLET = `- **OpenAI**: \`gpt-image-2.6-flare, gpt-image-2.6-sunburst, gpt-image-2.5-flare, gpt-image-2.5-sunburst, gpt-image-2\`
+export const IMAGE_PROVIDERS_BULLET = `- **OpenAI**: \`gpt-image-2.6-flare, gpt-image-2.6-sunburst, gpt-image-2.5-flare, gpt-image-2.5-sunburst\`
 - **BFL/Flux**: \`flux-2-pro, flux-2-flex, flux-2-max, flux-2-klein-9b, flux-2-klein-4b, flux-3-image, flux-3-image-klein\`
-- **Gemini/Nano Banana**: \`gemini-nano-banana-2.1, gemini-3.1-flash-lite-image, gemini-2.5-flash-image, gemini-3.1-flash-image, gemini-3-pro-image\``;
+- **Gemini/Nano Banana**: \`gemini-nano-banana-2.1, gemini-3.1-flash-lite-image, gemini-3.1-flash-image, gemini-3-pro-image\``;
 
 export const IMAGE_PROVIDERS_LIST = `openai, bfl, gemini`;
 
 export const IMAGE_PROVIDER_DESCRIPTIONS: Record<string, string> = {
-  'openai': `OpenAI (gpt-image-2.6-flare, gpt-image-2.6-sunburst, gpt-image-2.5-flare, gpt-image-2.5-sunburst, gpt-image-2)`,
+  'openai': `OpenAI (gpt-image-2.6-flare, gpt-image-2.6-sunburst, gpt-image-2.5-flare, gpt-image-2.5-sunburst)`,
   'bfl': `BFL/Flux (flux-2-pro, flux-2-flex, flux-2-max, flux-2-klein-9b, flux-2-klein-4b, flux-3-image, flux-3-image-klein)`,
-  'gemini': `Gemini/Nano Banana (gemini-nano-banana-2.1, gemini-3.1-flash-lite-image, gemini-2.5-flash-image, gemini-3.1-flash-image, gemini-3-pro-image)`,
+  'gemini': `Gemini/Nano Banana (gemini-nano-banana-2.1, gemini-3.1-flash-lite-image, gemini-3.1-flash-image, gemini-3-pro-image)`,
 };
 
 export const IMAGE_PROVIDER_IDS = [
@@ -142,14 +142,14 @@ export const VIDEO_ASPECT_RATIO_IDS = [
   '9:16',
 ] as const;
 
-export const VIDEO_MODELS_DOC = `gemini-omni-1.1-flash (3-10s clips with sound, 360p to 4K, ~$0.10/sec at 720p)`;
+export const VIDEO_MODELS_DOC = `gemini-omni-1.2-flash`;
 
-export const VIDEO_MODELS_LIST = `gemini-omni-1.1-flash`;
+export const VIDEO_MODELS_LIST = `gemini-omni-1.2-flash`;
 
-export const VIDEO_MODELS_TABLE = `  gemini-omni-1.1-flash  3-10s clips with sound, 360p to 4K, ~$0.10/sec at 720p`;
+export const VIDEO_MODELS_TABLE = `  gemini-omni-1.2-flash`;
 
 export const VIDEO_MODEL_IDS = [
-  'gemini-omni-1.1-flash',
+  'gemini-omni-1.2-flash',
 ] as const;
 
 export const VIDEO_RESOLUTIONS = `360p, 720p, 1080p, 4k`;

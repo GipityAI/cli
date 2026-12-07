@@ -2,14 +2,15 @@
  * `gipity doctor --json` - the environment report a GUI/installer (the desktop
  * onboarding client) polls. We assert the shape and the host-independent fields
  * (node, gipity login, relay pairing). Claude install/auth are host-dependent
- * (real `which claude` + credential store), so we only assert they're booleans.
+ * (real `which claude` + credential store), so the spawns put a stub `claude`
+ * first on PATH and we only assert they're booleans.
  */
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { mkdtempSync, mkdirSync, writeFileSync } from 'fs';
 import { tmpdir } from 'os';
 import { join } from 'path';
-import { runCliAsync } from './helpers/spawn-cli.js';
+import { runCliAsync, stubClaudePath } from './helpers/spawn-cli.js';
 import { makeAuthedHome } from './helpers/test-home.js';
 import { versionManagerNode } from '../commands/doctor.js';
 
@@ -64,7 +65,7 @@ test('versionManagerNode detects nvm/fnm/asdf/volta installs and passes system n
 
 test('gipity doctor --json reports logged-out + unpaired for a fresh home', async () => {
   const home = bareHome();
-  const r = await runCliAsync(['doctor', '--json'], { env: { HOME: home } });
+  const r = await runCliAsync(['doctor', '--json'], { env: { HOME: home, PATH: stubClaudePath() } });
   assert.equal(r.status, 0, r.stderr);
   const env = JSON.parse(r.stdout.trim());
   assertEnvShape(env);
@@ -79,7 +80,7 @@ test('gipity doctor --json reports logged-out + unpaired for a fresh home', asyn
 
 test('gipity doctor --json reports logged-in + paired for an authed, paired home', async () => {
   const home = pairedAuthedHome();
-  const r = await runCliAsync(['doctor', '--json'], { env: { HOME: home } });
+  const r = await runCliAsync(['doctor', '--json'], { env: { HOME: home, PATH: stubClaudePath() } });
   assert.equal(r.status, 0, r.stderr);
   const env = JSON.parse(r.stdout.trim());
   assertEnvShape(env);

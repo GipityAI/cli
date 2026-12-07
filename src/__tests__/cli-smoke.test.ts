@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'fs';
 import { fileURLToPath } from 'url';
 import { dirname, resolve } from 'path';
-import { runCli } from './helpers/spawn-cli.js';
+import { runCli, stubClaudePath } from './helpers/spawn-cli.js';
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const PKG_VERSION = JSON.parse(readFileSync(resolve(__dirname, '..', '..', 'package.json'), 'utf-8')).version;
@@ -47,7 +47,7 @@ describe('cli-smoke: --version and --help', () => {
 
 describe('cli-smoke: doctor', () => {
   it('runs cleanly and reports auto-updates disabled when env is set', () => {
-    const r = runCli(['doctor']);
+    const r = runCli(['doctor'], { env: { PATH: stubClaudePath() } });
     assert.equal(r.status, 0);
     assert.match(r.stdout, /auto-updates/);
     assert.match(r.stdout, /disabled \(DISABLE_AUTOUPDATER=1\)/);
