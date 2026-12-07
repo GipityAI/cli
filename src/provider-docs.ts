@@ -111,28 +111,24 @@ export const IMAGE_TIER_ALIAS_IDS = [
   'ultra',
 ] as const;
 
-export const LLM_DEFAULT_MODELS_DOC = `OpenAI: gpt-6-luna (cheapest, 1M context), gpt-6.2-sol (balanced). Anthropic: claude-haiku-5-5 (cheapest, 1M context). Gemini: gemini-3.1-flash-lite (cheapest), gemini-3.5-flash-lite (1M context)`;
+export const LLM_DEFAULT_MODELS_DOC = `OpenAI: gpt-6-luna (cheapest, 1M context), gpt-6.2-sol (balanced). Anthropic: claude-haiku-5-5 (cheapest, 1M context). Gemini: gemini-3.5-flash-lite (cheapest, 1M context), gemini-3.6-flash (balanced)`;
 
 export const LLM_PROVIDERS_LIST = `anthropic, openai, gemini, openrouter, gipity`;
 
-export const OPENAI_TTS_VOICES_DOC = `alloy, ash, ballad, coral, echo, fable, nova, onyx, sage, shimmer, verse`;
+export const TRANSCRIBE_PROVIDERS_DOC = `elevenlabs (Scribe v3: word timestamps, speaker labels with diarize, 90+ languages)`;
 
-export const TRANSCRIBE_PROVIDERS_DOC = `elevenlabs (default, Scribe v3, word timestamps), openai (GPT Transcribe; diarization via GPT-4o Transcribe Diarize)`;
+export const TTS_MODELS_DOC = `elevenlabs: eleven_flash_v2_5 (default), eleven_v4_turbo, eleven_v4. gemini: gemini-3.8-flash-lite-tts (default), gemini-3.8-flash-tts`;
 
-export const TTS_MODELS_DOC = `elevenlabs: eleven_flash_v2_5 (default), eleven_v4_turbo, eleven_v4. openai: gpt-4o-mini-tts (default). gemini: gemini-3.8-flash-lite-tts (default), gemini-3.8-flash-tts`;
-
-export const TTS_PROVIDERS_LIST = `elevenlabs, openai, gemini`;
+export const TTS_PROVIDERS_LIST = `gemini, elevenlabs`;
 
 export const TTS_PROVIDER_DESCRIPTIONS: Record<string, string> = {
-  'elevenlabs': `ElevenLabs (many premium voices)`,
-  'openai': `OpenAI (alloy, ash, ballad, coral, echo, fable, nova, onyx, sage, shimmer, verse)`,
-  'gemini': `Gemini (30 voices: Kore, Puck, Zephyr, Charon, Fenrir, Leda, Orus, Aoede, and 22 more). Two-voice dialogue (speakers) and an explicit language`,
+  'gemini': `Gemini, the default (30 voices: Kore, Puck, Zephyr, Charon, Fenrir, Leda, Orus, Aoede, and 22 more). Two-voice dialogue (speakers) and an explicit language`,
+  'elevenlabs': `ElevenLabs (many premium voices, word timestamps)`,
 };
 
 export const TTS_PROVIDER_IDS = [
-  'elevenlabs',
-  'openai',
   'gemini',
+  'elevenlabs',
 ] as const;
 
 export const VIDEO_ASPECT_RATIOS = `16:9 (landscape), 9:16 (portrait)`;

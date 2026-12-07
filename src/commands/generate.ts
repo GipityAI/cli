@@ -511,8 +511,8 @@ const speechCommand = new Command('speech')
 Providers:
 ${Object.entries(TTS_PROVIDER_DESCRIPTIONS).map(([k, v]) => `  ${k.padEnd(10)}  ${v}`).join('\n')}
 
-Voices: openai voices are the list above; the full Gemini list is below. ElevenLabs
-voice ids: gipity service call "tts/voices?provider=elevenlabs" --get
+Voices: the full Gemini list is below. ElevenLabs voice ids:
+gipity service call "tts/voices?provider=elevenlabs" --get
 
 Gemini voices: ${GEMINI_TTS_VOICES_DOC}
 
@@ -522,16 +522,17 @@ text as "Name: dialogue" on each line.
 
 Examples:
   gipity generate speech "Hello, welcome to Gipity!"
-  gipity generate speech "こんにちは世界" --provider gemini --voice Kore --language ja-JP
-  gipity generate speech "Bonjour le monde" --provider gemini --language fr-FR
-  gipity generate speech 'Joe: Hey!\\nJane: Hi there!' --provider gemini --speakers '[{"name":"Joe","voice":"Charon"},{"name":"Jane","voice":"Leda"}]'
+  gipity generate speech "Hello again" --provider elevenlabs
+  gipity generate speech "こんにちは世界" --voice Kore --language ja-JP
+  gipity generate speech "Bonjour le monde" --language fr-FR
+  gipity generate speech 'Joe: Hey!\\nJane: Hi there!' --speakers '[{"name":"Joe","voice":"Charon"},{"name":"Jane","voice":"Leda"}]'
 `)
   .argument('<text>', 'Text to convert to speech (max 5000 characters)')
-  .addOption(new Option('--provider <provider>', 'TTS provider (default: elevenlabs)').choices(TTS_PROVIDER_IDS))
+  .addOption(new Option('--provider <provider>', 'TTS provider (default: gemini)').choices(TTS_PROVIDER_IDS))
   .option('--voice <voice>', 'Voice ID or name (provider-specific; see Voices below)')
   .option('--language <code>', 'BCP-47 language code, e.g. ja-JP, es-ES (Gemini only, 60+ languages)')
   .option('--speakers <json>', 'Multi-speaker config as JSON array (Gemini only, exactly 2 speakers)')
-  .option('-o, --output <file>', 'Output path (default ./speech.mp3; --provider gemini returns WAV, so name it .wav). For audio your app ships, write it into the source tree so it deploys, e.g. -o src/assets/sounds/intro.mp3; the cwd default is fine for one-off generation.')
+  .option('-o, --output <file>', 'Output path (default ./speech.wav from Gemini, ./speech.mp3 from ElevenLabs; match the extension to the provider). For audio your app ships, write it into the source tree so it deploys, e.g. -o src/assets/sounds/intro.mp3; the cwd default is fine for one-off generation.')
   .option('--json', 'Output as JSON')
   .action(async (text: string, opts) => {
     try {
@@ -557,7 +558,8 @@ Examples:
         : await withSpinner('Generating speech...', doGenerate, { done: null });
       const elapsed = (Date.now() - started) / 1000;
 
-      const filename = opts.output || 'speech.mp3';
+      // Gemini returns WAV, ElevenLabs MP3: the default name follows the file.
+      const filename = opts.output || (result.url.endsWith('.wav') ? 'speech.wav' : 'speech.mp3');
       const savedPath = await downloadFile(result.url, filename, !!opts.output);
 
       if (opts.json) {
