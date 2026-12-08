@@ -122,7 +122,7 @@ test('gipity ask waits out MODEL_WARMING once, then prints the answer', async ()
       ? { status: 503, body: { error: { code: 'MODEL_WARMING', message: 'The model is loading.', retry_after_s: 0 } } }
       : { body: ANSWER };
   });
-  const r = await ask(['hi', '--model', 'gipity-qwen3.6-35b']);
+  const r = await ask(['hi', '--model', 'gipity-qwen4-35b']);
   assert.equal(r.status, 0, r.stderr);
   assert.equal(calls, 2);
   assert.match(r.stderr, /model is loading; retrying in 0s/);
@@ -136,7 +136,7 @@ test('gipity ask gives up after one warm retry', async () => {
     calls++;
     return { status: 503, body: { error: { code: 'MODEL_WARMING', message: 'The model is loading.', retry_after_s: 0 } } };
   });
-  const r = await ask(['hi', '--model', 'gipity-qwen3.6-35b']);
+  const r = await ask(['hi', '--model', 'gipity-qwen4-35b']);
   assert.notEqual(r.status, 0);
   assert.equal(calls, 2);
   assert.match(r.stderr, /model is loading/);
