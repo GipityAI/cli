@@ -291,3 +291,19 @@ test('any command refreshes an existing primer\'s stale Gipity block, and only t
   assert.equal(readFileSync(join(d, 'AGENTS.md'), 'utf-8'), '# Just my own agent notes, no Gipity block\n');
   assert.equal(existsSync(join(d, 'GEMINI.md')), false);
 });
+
+// A scripted run in a git checkout that must stay as committed (a deploy
+// recipe, CI) opts out, and the file is left byte for byte.
+test('GIPITY_NO_PRIMER_REFRESH=1 leaves a stale Gipity block alone', async () => {
+  const { readFileSync, writeFileSync } = await import('fs');
+  const { join } = await import('path');
+  const { GIPITY_BLOCK_BEGIN, GIPITY_BLOCK_END } = await import('../setup.js');
+  mock.reset();
+  mock.on('GET *', { body: { data: {} } });
+  const d = makeProjectDir({ apiBase: mock.apiBase });
+  const stale = `# My notes\n\n${GIPITY_BLOCK_BEGIN}\nBuild loop: gipity deploy dev --inspect (old)\n${GIPITY_BLOCK_END}\n`;
+  writeFileSync(join(d, 'CLAUDE.md'), stale);
+  const r = await runCliAsync(['--api-base', mock.apiBase, 'status', '--json'], { env: { HOME: home, GIPITY_NO_PRIMER_REFRESH: '1' }, cwd: d });
+  assert.equal(r.status, 0, r.stderr);
+  assert.equal(readFileSync(join(d, 'CLAUDE.md'), 'utf-8'), stale);
+});

@@ -257,8 +257,13 @@ program.hook('preAction', async (_thisCommand, actionCommand) => {
 
 /** Keep this project's CLAUDE.md / AGENTS.md Gipity block current with this
  *  CLI. A failure (read-only file, odd permissions) never blocks the command
- *  the user ran: it's reported on stderr and the command goes ahead. */
+ *  the user ran: it's reported on stderr and the command goes ahead.
+ *
+ *  GIPITY_NO_PRIMER_REFRESH=1 skips it: for scripted runs (a deploy recipe,
+ *  CI) in a git checkout that must stay exactly as committed. The block is
+ *  then refreshed by the next command run without it. */
 function refreshPrimersQuietly(): void {
+  if (process.env.GIPITY_NO_PRIMER_REFRESH === '1') return;
   const root = getProjectRoot();
   if (!root) return;
   try {
